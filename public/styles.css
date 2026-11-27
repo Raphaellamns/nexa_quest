@@ -34,6 +34,12 @@ body {
   line-height: 1.5;
 }
 
+body:has(> .site-footer) {
+  display: flex;
+  flex-direction: column;
+}
+body:has(> .site-footer) > main { flex: 1 0 auto; }
+
 a { color: inherit; text-decoration: none; }
 button, input { font: inherit; }
 button, a, input, summary { -webkit-tap-highlight-color: transparent; }
@@ -290,10 +296,10 @@ p { color: var(--body); }
   gap: 50px;
   padding-top: 74px;
 }
-.timeline-year { color: var(--purple); font-size: 58px; font-weight: 1000; line-height: 1; }
+.timeline-mascot { width: min(100%, 184px); height: auto; margin-inline: auto; }
 .timeline-copy h2 { margin-bottom: 22px; }
 .timeline-copy p + p { margin-top: 18px; }
-.timeline-section { padding-top: 170px; }
+.timeline-section { padding-block: 80px 48px; }
 .timeline-section > p { margin-top: 20px; }
 .timeline-grid {
   display: grid;
@@ -542,7 +548,8 @@ p { color: var(--body); }
   .about-intro p { margin-top: 20px; font-size: 16px; line-height: 1.25; }
   .about-intro .display-mark { align-self: center; margin-block: 22px 4px; }
   .timeline-overview { display: flex; flex-direction: column; gap: 36px; padding-top: 34px; border-top: 1px solid var(--line); }
-  .timeline-year { font-size: 48px; }
+  .timeline-mascot { width: 150px; }
+  .timeline-overview > div:first-child { align-self: center; }
   .timeline-copy h2 { margin-bottom: 18px; }
   .timeline-copy p + p { margin-top: 0; }
   .timeline-section { padding-top: 28px; }
