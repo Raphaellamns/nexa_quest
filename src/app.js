@@ -28,7 +28,9 @@ app.use((erro, req, res, next) => {
     return res.status(erro.status).json({ mensagem });
   }
 
-  console.error(`${req.method} ${req.path}: ${erro.name}`);
+  const codigo = erro.original?.code ?? erro.parent?.code ?? erro.code;
+  const detalhe = typeof codigo === 'string' && /^[A-Z0-9_]+$/.test(codigo) ? ` (${codigo})` : '';
+  console.error(`${req.method} ${req.path}: ${erro.name}${detalhe}`);
   res.status(500).json({ mensagem: 'Ocorreu um erro no servidor. Tente novamente.' });
 });
 
