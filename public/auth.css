@@ -126,3 +126,19 @@
   .register-card .auth-switch { margin-top: 19px; }
   .register-card .auth-switch span { display: none; }
 }
+
+.password-field { display: flex; align-items: center; gap: 8px; }
+.password-field input { min-width: 0; }
+.password-toggle {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding-inline: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fffbfe;
+  color: var(--purple);
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.password-toggle:hover { background: var(--lilac); }

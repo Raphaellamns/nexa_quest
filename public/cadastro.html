@@ -59,11 +59,17 @@
             </div>
             <div class="field">
               <label for="senha">Senha</label>
-              <input id="senha" name="senha" type="password" placeholder="••••••••" autocomplete="new-password" minlength="8" maxlength="72" required />
+              <div class="password-field">
+                <input id="senha" name="senha" type="password" placeholder="••••••••" autocomplete="new-password" minlength="8" maxlength="72" required />
+                <button type="button" class="password-toggle" aria-controls="senha" data-password-toggle hidden>Mostrar</button>
+              </div>
             </div>
             <div class="field">
               <label for="confirmar-senha">Confirmar senha</label>
-              <input id="confirmar-senha" name="confirmacao" type="password" placeholder="••••••••" autocomplete="new-password" minlength="8" maxlength="72" required />
+              <div class="password-field">
+                <input id="confirmar-senha" name="confirmacao" type="password" placeholder="••••••••" autocomplete="new-password" minlength="8" maxlength="72" required />
+                <button type="button" class="password-toggle" aria-controls="confirmar-senha" data-password-toggle hidden>Mostrar</button>
+              </div>
             </div>
             <button class="auth-submit" type="submit" disabled>Criar conta</button>
           </form>

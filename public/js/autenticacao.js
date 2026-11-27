@@ -7,6 +7,22 @@ const cadastro = formulario.dataset.autenticacao === 'cadastro';
 const parametros = new URLSearchParams(location.search);
 const destino = destinoAposLogin();
 
+for (const toggle of formulario.querySelectorAll('[data-password-toggle]')) {
+  const input = document.getElementById(toggle.getAttribute('aria-controls'));
+  const rotulo = input.labels[0].textContent.toLowerCase();
+  const atualizar = () => {
+    const acao = input.type === 'password' ? 'Mostrar' : 'Ocultar';
+    toggle.textContent = acao;
+    toggle.setAttribute('aria-label', `${acao} ${rotulo === 'confirmar senha' ? 'confirmação de senha' : rotulo}`);
+  };
+  toggle.addEventListener('click', () => {
+    input.type = input.type === 'password' ? 'text' : 'password';
+    atualizar();
+  });
+  atualizar();
+  toggle.hidden = false;
+}
+
 if (parametros.has('destino')) {
   const link = document.querySelector('.auth-switch a');
   link.search = new URLSearchParams({ destino }).toString();

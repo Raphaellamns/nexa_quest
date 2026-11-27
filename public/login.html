@@ -56,7 +56,10 @@
             </div>
             <div class="field">
               <label for="senha">Senha</label>
-              <input id="senha" name="senha" type="password" placeholder="••••••••" autocomplete="current-password" required />
+              <div class="password-field">
+                <input id="senha" name="senha" type="password" placeholder="••••••••" autocomplete="current-password" required />
+                <button type="button" class="password-toggle" aria-controls="senha" data-password-toggle hidden>Mostrar</button>
+              </div>
             </div>
             <button class="auth-submit" type="submit" disabled>Entrar</button>
           </form>
