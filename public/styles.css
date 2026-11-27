@@ -398,7 +398,7 @@ p { color: var(--body); }
 .site-footer {
   position: relative;
   z-index: 1;
-  margin-top: clamp(20px, 3vw, 36px);
+  margin-top: clamp(64px, 8vw, 96px);
   padding-bottom: 28px;
 }
 .footer-inner {
