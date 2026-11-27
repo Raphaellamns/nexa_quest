@@ -395,7 +395,12 @@ p { color: var(--body); }
 .how-cta { margin-top: 38px; }
 
 /* Rodapé */
-.site-footer { position: relative; z-index: 1; padding-bottom: 28px; }
+.site-footer {
+  position: relative;
+  z-index: 1;
+  margin-top: clamp(20px, 3vw, 36px);
+  padding-bottom: 28px;
+}
 .footer-inner {
   display: grid;
   grid-template-columns: 1.25fr .75fr;
