@@ -303,7 +303,6 @@ p { color: var(--body); }
   margin-top: 34px;
 }
 .timeline-card { min-height: 188px; padding: 20px 22px; }
-.timeline-card:nth-child(2) { margin-top: 12px; }
 .timeline-date { display: block; padding-bottom: 14px; border-bottom: 1px solid var(--line); color: var(--purple); font-size: 15px; font-weight: 900; }
 .timeline-card h3 { margin-top: 20px; font-size: 20px; }
 .timeline-card p { margin-top: 10px; font-size: 17px; }
@@ -549,7 +548,7 @@ p { color: var(--body); }
   .timeline-section { padding-top: 28px; }
   .timeline-section > p { margin-top: 0; }
   .timeline-grid { grid-template-columns: 1fr; gap: 16px; margin-top: 24px; }
-  .timeline-card, .timeline-card:nth-child(2) { min-height: 0; margin-top: 0; padding: 12px 16px; border-radius: 13px; }
+  .timeline-card { min-height: 0; padding: 12px 16px; border-radius: 13px; }
   .timeline-date { padding: 0; border: 0; color: var(--pink); font-size: 14px; }
   .timeline-card h3 { margin-top: 7px; font-size: 19px; }
   .timeline-card p { margin-top: 4px; font-size: 15px; line-height: 1.25; }
