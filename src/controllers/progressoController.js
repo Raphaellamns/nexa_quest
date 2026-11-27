@@ -14,10 +14,12 @@ async function registrar(req, res) {
     const usuario = await Usuario.findByPk(usuario_id, { transaction, lock: transaction.LOCK.UPDATE });
     if (!usuario) return { status: 401, mensagem: 'Entre na sua conta para continuar.' };
 
-    const missao = await Missao.findByPk(missao_id, { transaction, lock: transaction.LOCK.SHARE });
+    const missao = await Missao.findByPk(missao_id, { transaction, lock: transaction.LOCK.UPDATE });
     if (!missao) return { status: 404, mensagem: 'Missão não encontrada.' };
 
-    const jaConcluiu = await Progresso.findOne({ where: { usuario_id, missao_id }, transaction });
+    const jaConcluiu = await Progresso.findOne({
+      where: { usuario_id, missao_id }, transaction, lock: transaction.LOCK.UPDATE,
+    });
     if (jaConcluiu) return { status: 409, mensagem: 'Você já concluiu esta missão.' };
 
     const pontos_totais = usuario.pontos_totais + missao.pontos_recompensa;
